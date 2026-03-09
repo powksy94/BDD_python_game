@@ -16,14 +16,17 @@ class Character:
     def attack(self, target):
         self.tour += 1
         damage = max(1, self.atk - target.defense)
+        skill_used = None
 
         if self.tour % self.ultime["cooldown"] == 0:
             damage = self.apply_effect(self.ultime, damage, target)
+            skill_used = self.ultime["name"]
         elif self.tour % self.atout["cooldown"] == 0:
             damage = self.apply_effect(self.atout, damage, target)
+            skill_used = self.atout["name"]
 
         target.pv -= damage
-        return damage
+        return damage, skill_used
     
     def apply_effect(self, skill, damage, target):
         effet = skill["effet"]

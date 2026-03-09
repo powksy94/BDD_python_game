@@ -57,7 +57,9 @@ def play(player_name, team):
         print(f"\nCombat : {current.name} VS {enemy.name}")
 
         while current.is_alive() and enemy.is_alive():
-            dmg = current.attack(enemy)
+            dmg, skill = current.attack(enemy)
+            if skill:
+                print(f" + {current.name} utilise [{skill}] !")
             print(f"{current.name} inflige {dmg} dégâts à {enemy.name}")
             if not enemy.is_alive():
                 score += 1
@@ -65,7 +67,9 @@ def play(player_name, team):
                 print(f"{enemy.name} est vaincu ! (Score: {score})")
                 break
 
-            dmg = enemy.attack(current)
+            dmg, skill = enemy.attack(current)
+            if skill:
+                print(f" + {enemy.name} utilise [{skill}] !")
             print(f"{enemy.name} inflige {dmg} dégâts à {current.name}")
             if not current.is_alive():
                 print(f"{current.name} est tombé dans les ténèbres !")

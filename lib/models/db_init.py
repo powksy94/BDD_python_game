@@ -13,4 +13,4 @@ def get_db():
     if _client is None:
         _client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
         _client.admin.command("ping")  # test connection
-    return _client.get_database()
+    return _client.get_database("medievalgame")
